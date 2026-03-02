@@ -1,0 +1,12 @@
+*.jpg
+*.png
+*.svg
+
+# 빌드 및 라이브러리
+node_modules/
+dist/
+ios/
+android/
+
+# 특정 파일 제외
+.eslintrc.js
