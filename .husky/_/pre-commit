@@ -1,0 +1,33 @@
+#!/usr/bin/env sh
+# . "$(dirname -- "$0")/_/husky.sh"
+
+# yarn lint && yarn format
+
+# 모든 출력을 강제로 셸 스크립트의 표준 에러로 출력한다.
+exec 1>&2
+
+# 현재 경로 CURRENT_DIR 변수에 저장
+CURRENT_DIR="$(pwd)"
+
+# 에러 저장하는 변수
+HAS_ERROR=""
+
+# 최근 변경된 파일 확인
+for file in $(git diff --cached --name-only | sort | uniq); do
+
+# 파일 용량을 file_size 변수에 저장
+file_size=$(du -m $CURRENT_DIR/$file | awk '{print $1}')
+
+# 파일 용량이 10mb를 넘으면 파일 이름과 같이 에러 발생
+if [ "$file_size" -ge 10 ]; then
+echo "$file는 10MB를 초과했습니다."
+HAS_ERROR="1"
+fi
+done
+
+# HAS_ERROR 변수에 값이 있다면 에러 메시지 발생
+if [ "$HAS_ERROR" != "" ]; then
+echo "commit을 할 수 없습니다. errors 먼저 수정하세요" >&2
+exit 1
+fi
+exit 0

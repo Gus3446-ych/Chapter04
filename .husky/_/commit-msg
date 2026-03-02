@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# 커밋 메시지 파일 경로를 읽음
+COMMIT_MSG_FILE=$1
+message=$(cat "$COMMIT_MSG_FILE")
+
+# 커밋 메시지 패턴 정의 (대문자 접두어 + 한 칸 공백 + 내용)
+# 예: FEAT : login button (작성하신 예시 기준)
+requiredPattern="^(FEAT|FIX|DOCS|STYLE|UPDATE|REFACTOR|TEST|CHORE) : .+$"
+
+# 정규식 검사
+if [[ ! $message =~ $requiredPattern ]]; then
+  echo -e "\n--------------------------------------------------"
+  echo "🚨 Invalid Commit Message Format!"
+  echo -e "\n허용된 Prefix: FEAT, FIX, DOCS, STYLE, UPDATE, REFACTOR, TEST, CHORE"
+  echo "사용 예시: FEAT : login button"
+  echo -e "--------------------------------------------------\n"
+  
+  echo "현재 입력한 메시지: \"$message\""
+  echo -e "\n위 포맷을 지키지 않으면 커밋을 할 수 없습니다."
+  echo "스크립트 위치: .husky/commit-msg"
+  echo -e "--------------------------------------------------\n"
+  
+  exit 1
+fi
